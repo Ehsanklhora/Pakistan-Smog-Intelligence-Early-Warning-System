@@ -50,6 +50,44 @@ NUMERIC_COLUMNS = [
 ]
 
 
+# API request with automatic retries
+def api_request(url, params):
+
+    for attempt in range(3):
+
+        try:
+            response = requests.get(
+                url,
+                params=params,
+                timeout=90
+            )
+
+            response.raise_for_status()
+
+            return response
+
+        except requests.exceptions.RequestException as error:
+
+            print(
+                f"API request failed "
+                f"(Attempt {attempt + 1}/3): {error}"
+            )
+
+            if attempt < 2:
+
+                wait_time = 5 * (attempt + 1)
+
+                print(
+                    f"Retrying after {wait_time} seconds..."
+                )
+
+                time.sleep(wait_time)
+
+            else:
+                raise
+
+
+# Fetch data for one city
 def fetch_city_data(city, coordinates):
 
     latitude = coordinates["latitude"]
@@ -70,13 +108,10 @@ def fetch_city_data(city, coordinates):
         "domains": "cams_global"
     }
 
-    air_response = requests.get(
+    air_response = api_request(
         AIR_API,
-        params=air_params,
-        timeout=60
+        air_params
     )
-
-    air_response.raise_for_status()
 
     air_data = air_response.json()
 
@@ -85,7 +120,9 @@ def fetch_city_data(city, coordinates):
             f"Air quality data missing for {city}"
         )
 
-    air_df = pd.DataFrame(air_data["hourly"])
+    air_df = pd.DataFrame(
+        air_data["hourly"]
+    )
 
     # Fetch weather data
     weather_params = {
@@ -98,13 +135,10 @@ def fetch_city_data(city, coordinates):
         )
     }
 
-    weather_response = requests.get(
+    weather_response = api_request(
         WEATHER_API,
-        params=weather_params,
-        timeout=60
+        weather_params
     )
-
-    weather_response.raise_for_status()
 
     weather_data = weather_response.json()
 
@@ -119,11 +153,13 @@ def fetch_city_data(city, coordinates):
 
     # Validate timestamps
     if len(air_df) != len(weather_df):
+
         raise ValueError(
             f"Record count mismatch for {city}"
         )
 
     if set(air_df["time"]) != set(weather_df["time"]):
+
         raise ValueError(
             f"Timestamp mismatch for {city}"
         )
@@ -145,12 +181,14 @@ def fetch_city_data(city, coordinates):
 
     # Check empty data
     if city_df.empty:
+
         raise ValueError(
             f"No combined records for {city}"
         )
 
     # Check missing values
     if city_df.isnull().any().any():
+
         raise ValueError(
             f"Missing values found in API data for {city}"
         )
@@ -164,12 +202,14 @@ def fetch_city_data(city, coordinates):
         )
 
     if city_df[NUMERIC_COLUMNS].isnull().any().any():
+
         raise ValueError(
             f"Invalid numeric values found for {city}"
         )
 
     # Check duplicate timestamps
     if city_df.duplicated(["time"]).any():
+
         raise ValueError(
             f"Duplicate timestamps found for {city}"
         )
@@ -181,6 +221,7 @@ def fetch_city_data(city, coordinates):
     return city_df
 
 
+# Main pipeline
 def main():
 
     print("Starting Pakistan Smog Data Pipeline...")
@@ -209,6 +250,7 @@ def main():
 
     # Validate collected cities
     if set(new_api_df["city"].unique()) != set(CITIES.keys()):
+
         raise ValueError(
             "One or more cities are missing!"
         )
@@ -226,6 +268,7 @@ def main():
 
     # Read historical dataset
     if not DATA_FILE.exists():
+
         raise FileNotFoundError(
             "Historical dataset not found!"
         )
@@ -236,6 +279,7 @@ def main():
 
     # Validate historical columns
     if list(historical_df.columns) != FINAL_COLUMNS:
+
         raise ValueError(
             "Historical dataset columns do not match!"
         )
@@ -251,6 +295,7 @@ def main():
 
     # Validate historical missing values
     if historical_df[FINAL_COLUMNS].isnull().any().any():
+
         raise ValueError(
             "Historical dataset contains missing values!"
         )
@@ -288,6 +333,7 @@ def main():
         )
 
     if set(updated_df["city"].unique()) != set(CITIES.keys()):
+
         raise ValueError(
             "Final dataset city validation failed!"
         )
