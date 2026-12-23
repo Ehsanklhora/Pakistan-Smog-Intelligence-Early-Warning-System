@@ -1,0 +1,48 @@
+
+name: Pakistan Smog Daily Data Update
+
+on:
+  schedule:
+    - cron: "0 20 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-smog-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run data collection pipeline
+        run: |
+          python src/update_data.py
+
+      - name: Commit updated dataset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/Pakistan_Smog_Pollution_Weather_Combined.csv
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated daily smog data update"
+            git push
+          else
+            echo "No new data available. No commit needed."
+          fi
