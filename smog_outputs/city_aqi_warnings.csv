@@ -1,0 +1,11 @@
+city,max_predicted_aqi,peak_hour,aqi_category,health_warning
+Karachi,105.35,21,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
+Peshawar,170.66,18,Unhealthy,Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion.
+Multan,336.34,15,Hazardous,Health emergency: Everyone should avoid outdoor activities and follow local health advisories.
+Lahore,193.52,1,Unhealthy,Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion.
+Islamabad,131.19,1,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
+Hyderabad,122.65,18,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
+Gujranwala,180.97,1,Unhealthy,Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion.
+Faisalabad,404.66,7,Hazardous,Health emergency: Everyone should avoid outdoor activities and follow local health advisories.
+Quetta,65.86,23,Moderate,Sensitive individuals should consider limiting prolonged outdoor exertion.
+Rawalpindi,131.19,1,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
