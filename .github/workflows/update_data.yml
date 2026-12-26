@@ -13,7 +13,7 @@ permissions:
 jobs:
   update-smog-data:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -22,7 +22,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.14"
+          python-version: "3.13"
 
       - name: Install dependencies
         run: |
@@ -33,16 +33,26 @@ jobs:
         run: |
           python src/update_data.py
 
-      - name: Commit updated dataset
+      - name: Run 24-hour AQI prediction pipeline
+        env:
+          HGB_MODEL_PATH: hist_gradient_boosting.pkl
+          SMOG_DATA_SOURCE: data/Pakistan_Smog_Pollution_Weather_Combined.csv
+          SMOG_OUTPUT_DIR: smog_outputs
+        run: |
+          python prediction_pipeline.py
+
+      - name: Commit updated dataset and forecasts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add data/Pakistan_Smog_Pollution_Weather_Combined.csv
+          git add smog_outputs/
 
           if ! git diff --cached --quiet; then
-            git commit -m "Automated daily smog data update"
+            git commit -m "Automated daily smog data and forecast update"
             git push
           else
-            echo "No new data available. No commit needed."
+            echo "No changes available. No commit needed."
           fi
+
