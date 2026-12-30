@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PAK-SMOG AI | Pakistan Smog Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div>
+                <h2>PAK-SMOG AI</h2>
+                <p data-i18n="brandSubtitle">Pakistan Smog Intelligence &amp;<br>Early Warning System</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="active"><i class="fa-solid fa-house"></i> <span data-i18n="overview">Overview</span></a>
+            <a href="#"><i class="fa-solid fa-location-dot"></i> <span data-i18n="cityExplorer">City Explorer</span></a>
+            <a href="#"><i class="fa-solid fa-chart-column"></i> <span data-i18n="forecast">AQI Forecast</span></a>
+            <a href="#"><i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="warnings">Early Warnings</span></a>
+            <a href="#"><i class="fa-solid fa-cloud"></i> <span data-i18n="weather">Weather Analysis</span></a>
+            <a href="#"><i class="fa-solid fa-database"></i> <span data-i18n="history">Historical Analytics</span></a>
+            <a href="#"><i class="fa-solid fa-brain"></i> <span data-i18n="mlInsights">ML Insights</span></a>
+            <a href="#"><i class="fa-solid fa-gear"></i> <span data-i18n="settings">Settings</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="pakistan-illustration">
+                <i class="fa-solid fa-mosque"></i>
+                <h3 data-i18n="cleanerPakistan">Cleaner Pakistan</h3>
+                <p data-i18n="healthierTomorrow">Healthier Tomorrow</p>
+            </div>
+
+            <div class="model-status">
+                <p><i class="fa-solid fa-cloud"></i>
+                    <span data-i18n="modelLabel">Model:</span> HGB
+                    <span class="online-dot"></span>
+                    <span data-i18n="online">Online</span>
+                </p>
+                <p data-i18n="lastUpdate">Last Update:</p>
+                <strong data-i18n="updatePending">Forecast update pending</strong>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div class="welcome">
+                <h1 data-i18n="welcome">Welcome to PAK-SMOG AI</h1>
+                <p data-i18n="subtitle">Real-Time Air Quality Monitoring Across Pakistan</p>
+            </div>
+
+            <div class="header-controls">
+
+                <span class="live-status">
+                    <span class="live-dot"></span>
+                    <span data-i18n="live">Live Data</span>
+                </span>
+
+             <span class="date-display">
+    <i class="fa-regular fa-calendar"></i>
+    <span id="currentDateTime"></span>
+</span>
+
+                <div class="age-selector">
+                    <i class="fa-solid fa-globe"></i>
+
+                    <select id="languageSelect" onchange="changeLanguage(this.value)">
+                        <option value="en" selected>English</option>
+                        <option value="ur">اردو (Urdu)</option>
+                    </select>
+                </div>
+
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="statistics-grid">
+
+            <div class="stat-card stat-blue">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 data-i18n="monitored">Monitored Cities</h3>
+                    <h2>10</h2>
+                    <p data-i18n="statsCoverage">Pakistan Coverage</p>
+                </div>
+                <span class="stat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="stat-card stat-green">
+                <div class="stat-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 data-i18n="period">Forecast Period</h3>
+                    <h2>24h</h2>
+                    <p data-i18n="statsHourly">Hourly Predictions</p>
+                </div>
+                <span class="stat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="stat-card stat-orange">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 data-i18n="predictions">Total Predictions</h3>
+                    <h2>240</h2>
+                    <p data-i18n="statsTotal">10 × 24 Hours</p>
+                </div>
+                <span class="stat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="stat-card stat-purple">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 data-i18n="mlModel">ML Model</h3>
+                    <h2>HGB</h2>
+                    <p data-i18n="statsBest">Best Performance</p>
+                </div>
+                <span class="stat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+        </section>
+
+        <!-- MAP AND CITY INTELLIGENCE -->
+        <section class="main-grid">
+
+            <div class="dashboard-card map-section">
+
+                <div class="section-heading map-heading">
+                    <div>
+                        <h2><i class="fa-solid fa-location-dot"></i>
+                            <span data-i18n="map">Pakistan Geospatial Monitor</span>
+                        </h2>
+                        <p data-i18n="mapSubtitle">Real-time AQI across major cities</p>
+                    </div>
+
+                    <div class="map-legend">
+                        <span><i class="legend-dot good-dot"></i> <span data-i18n="good">Good</span></span>
+                        <span><i class="legend-dot moderate-dot"></i> <span data-i18n="moderate">Moderate</span></span>
+                        <span><i class="legend-dot unhealthy-dot"></i> <span data-i18n="unhealthy">Unhealthy</span></span>
+                        <span><i class="legend-dot hazardous-dot"></i> <span data-i18n="hazardous">Hazardous</span></span>
+                    </div>
+                </div>
+
+                <div id="pakistan-map"></div>
+            </div>
+
+            <div class="dashboard-card city-section">
+
+                <div class="section-heading">
+                    <h2><i class="fa-solid fa-location-dot"></i>
+                        <span data-i18n="cityRisk">City Risk Intelligence</span>
+                    </h2>
+                    <span class="city-count" data-i18n="cityCount">10 Cities</span>
+                </div>
+
+                <div id="city-risk-cards" class="city-grid">
+                    City information will appear here.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FORECAST AND WARNINGS -->
+        <section class="bottom-grid">
+
+            <div class="dashboard-card forecast-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2><i class="fa-solid fa-chart-column"></i>
+                            <span data-i18n="forecastTitle">24-Hour AQI Forecast</span>
+                        </h2>
+                        <p data-i18n="forecastSubtitle">National trend for next 24 hours</p>
+                    </div>
+
+                    <span class="forecast-period" data-i18n="hours24">24 Hours</span>
+                </div>
+
+                <div id="aqi-forecast-chart">
+                    <canvas id="aqiChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card warning-section">
+
+                <div class="section-heading warning-heading">
+                    <h2><i class="fa-solid fa-triangle-exclamation"></i>
+                        <span data-i18n="warningTitle">Early Warning Center</span>
+                    </h2>
+                </div>
+
+                <div id="early-warning">
+                    City health warnings will appear here.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- WEATHER AND ML INSIGHTS -->
+        <section class="bottom-grid">
+
+            <div class="dashboard-card weather-section">
+
+                <div class="section-heading">
+                    <h2><i class="fa-solid fa-cloud-sun"></i>
+                        <span data-i18n="weatherTitle">Weather Analysis</span>
+                    </h2>
+                </div>
+
+                <div id="weather-analysis">
+                    Weather information will appear here.
+                </div>
+
+            </div>
+
+            <div class="dashboard-card ml-section">
+
+                <div class="section-heading">
+                    <h2><i class="fa-solid fa-brain"></i>
+                        <span data-i18n="mlTitle">ML Model Insights</span>
+                    </h2>
+                </div>
+
+                <div id="ml-insights">
+                    Model information will appear here.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            PAK-SMOG AI &nbsp; • &nbsp;
+            <span data-i18n="footerTagline">Smarter Insights for Cleaner Air in Pakistan</span>
+            <span data-i18n="footerData">Data: Open-Meteo | Powered by Machine Learning</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/language.js') }}"></script>
+
+</body>
+</html>

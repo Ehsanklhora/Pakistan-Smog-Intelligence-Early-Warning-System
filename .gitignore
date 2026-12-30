@@ -2,3 +2,6 @@ venv/
 __pycache__/
 *.pyc
 data/Pakistan_Smog_Backup.csv
+
+venv311/
+.vscode/
