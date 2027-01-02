@@ -1,11 +1,11 @@
 city,max_predicted_aqi,peak_hour,aqi_category,health_warning
-Karachi,100.75,20,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
-Peshawar,138.14,21,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
-Multan,255.38,15,Very Unhealthy,Health alert: Everyone should reduce outdoor activities and avoid prolonged exertion.
-Lahore,207.85,24,Very Unhealthy,Health alert: Everyone should reduce outdoor activities and avoid prolonged exertion.
-Islamabad,156.86,13,Unhealthy,Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion.
-Hyderabad,97.69,20,Moderate,Sensitive individuals should consider limiting prolonged outdoor exertion.
-Gujranwala,206.8,22,Very Unhealthy,Health alert: Everyone should reduce outdoor activities and avoid prolonged exertion.
-Faisalabad,222.66,23,Very Unhealthy,Health alert: Everyone should reduce outdoor activities and avoid prolonged exertion.
-Quetta,83.81,24,Moderate,Sensitive individuals should consider limiting prolonged outdoor exertion.
-Rawalpindi,156.86,13,Unhealthy,Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion.
+Karachi,82.56,20,Moderate,Sensitive individuals should consider limiting prolonged outdoor exertion.
+Peshawar,144.7,19,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
+Multan,260.15,1,Very Unhealthy,Health alert: Everyone should reduce outdoor activities and avoid prolonged exertion.
+Lahore,194.97,12,Unhealthy,Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion.
+Islamabad,143.06,21,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
+Hyderabad,79.96,24,Moderate,Sensitive individuals should consider limiting prolonged outdoor exertion.
+Gujranwala,196.51,1,Unhealthy,Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion.
+Faisalabad,224.33,24,Very Unhealthy,Health alert: Everyone should reduce outdoor activities and avoid prolonged exertion.
+Quetta,80.61,1,Moderate,Sensitive individuals should consider limiting prolonged outdoor exertion.
+Rawalpindi,143.49,21,Unhealthy for Sensitive Groups,"Children, older adults and people with heart or lung conditions should reduce prolonged outdoor exertion."
